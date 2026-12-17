@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formal Complaint Submission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2430;
+    --ink-soft: #4a5568;
+    --paper: #f7f5f0;
+    --panel: #ffffff;
+    --rule: #cfd3da;
+    --navy: #1f3350;
+    --navy-deep: #152438;
+    --brass: #8a6d3b;
+    --brass-soft: #ede4d1;
+    --ok: #2f6e4f;
+    --error: #8c2f2f;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e8e6e0;
+      --ink-soft: #aab0bb;
+      --paper: #11161d;
+      --panel: #171d26;
+      --rule: #333b47;
+      --navy: #3a557e;
+      --navy-deep: #26374f;
+      --brass: #c7a96b;
+      --brass-soft: #262012;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #e8e6e0;
+    --ink-soft: #aab0bb;
+    --paper: #11161d;
+    --panel: #171d26;
+    --rule: #333b47;
+    --navy: #3a557e;
+    --navy-deep: #26374f;
+    --brass: #c7a96b;
+    --brass-soft: #262012;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    line-height: 1.5;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--navy-deep);
+  }
+
+  header.masthead {
+    background: var(--navy-deep);
+    color: #f1ede2;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--brass);
+  }
+  header.masthead .seal {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 1rem;
+    border: 2px solid var(--brass);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--brass);
+  }
+  header.masthead h1 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    margin: 0 0 .5rem;
+    letter-spacing: 0.01em;
+  }
+  header.masthead p.sub {
+    margin: 0;
+    color: #c9c2ac;
+    font-size: 0.98rem;
+    max-width: 46ch;
+    margin-inline: auto;
+  }
+
+  .contact-strip {
+    background: var(--brass-soft);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .contact-strip strong { color: var(--ink); font-weight: 600; }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 4rem;
+  }
+
+  .intro {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    border-left: 3px solid var(--brass);
+    padding-left: 1rem;
+    margin-bottom: 2.2rem;
+  }
+
+  form {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+  }
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 1.8rem;
+  }
+  legend {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 0 0 .6rem;
+    border-bottom: 1px solid var(--rule);
+    width: 100%;
+    margin-bottom: 1.1rem;
+  }
+
+  .field { margin-bottom: 1.1rem; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+  label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+  label .opt { font-weight: 400; color: var(--ink-soft); }
+
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 0.97rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 2px;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--navy);
+    outline-offset: 1px;
+    border-color: var(--navy);
+  }
+  .hint { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.3rem; }
+  .char-count { font-size: 0.78rem; color: var(--ink-soft); text-align: right; margin-top: 0.25rem; }
+
+  .decl {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.6rem;
+  }
+  .decl input { width: auto; margin-top: 0.2rem; }
+
+  button[type="submit"] {
+    width: 100%;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+  }
+  button[type="submit"]:hover { background: var(--navy-deep); }
+  button[type="submit"]:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .error-msg {
+    color: var(--error);
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    display: none;
+  }
+  .field.invalid input, .field.invalid select, .field.invalid textarea {
+    border-color: var(--error);
+  }
+  .field.invalid .error-msg { display: block; }
+
+  .confirmation {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--ok);
+    padding: 2.4rem 2rem;
+    text-align: center;
+  }
+  .confirmation h2 {
+    font-family: 'Source Serif 4', serif;
+    color: var(--ok);
+    margin: 0 0 0.6rem;
+  }
+  .ref-box {
+    display: inline-block;
+    margin: 1.1rem 0;
+    padding: 0.7rem 1.2rem;
+    border: 1px dashed var(--brass);
+    background: var(--brass-soft);
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .confirmation p { color: var(--ink-soft); font-size: 0.95rem; }
+  .confirmation button {
+    margin-top: 1rem;
+    background: none;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    padding: 1.5rem;
+  }
+
+  .admin {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--brass);
+  }
+  .admin-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .admin-title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .admin-count {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  .admin-empty {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding: 1.2rem;
+    border: 1px dashed var(--rule);
+    text-align: center;
+  }
+  .admin-item {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--navy);
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .admin-item[data-status="Resolved"] { border-left-color: var(--ok); opacity: 0.8; }
+  .admin-item[data-status="In review"] { border-left-color: var(--brass); }
+  .admin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .admin-ref {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .admin-meta {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin: 0.2rem 0 0.6rem;
+  }
+  .admin-subject { font-weight: 600; margin: 0.4rem 0 0.3rem; }
+  .admin-details {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    margin: 0 0 0.7rem;
+  }
+  .admin-status select {
+    width: auto;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="seal">CB</div>
+  <h1>Office of Public Grievances</h1>
+  <p class="sub">A formal channel for registering complaints. Every submission is logged, assigned a reference number, and reviewed in the order received.</p>
+</header>
+
+<div class="contact-strip">
+  <span><strong>Phone:</strong> (000) 000-0000</span>
+  <span><strong>Email:</strong> complaints@yourorganization.org</span>
+  <span><strong>Hours:</strong> Mon–Fri, 9:00–17:00</span>
+</div>
+
+<main>
+  <p class="intro">Please complete the form below with as much detail as possible. Fields marked are required. You will receive a reference number upon submission to track the status of your complaint.</p>
+
+  <form id="complaintForm" novalidate>
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="row-2">
+        <div class="field" data-field="fullName">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+          <div class="error-msg">Please enter your full name.</div>
+        </div>
+        <div class="field" data-field="phone">
+          <label for="phone">Phone <span class="opt">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+      </div>
+      <div class="field" data-field="email">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <div class="error-msg">Please enter a valid email address.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Complaint details</legend>
+      <div class="row-2">
+        <div class="field" data-field="category">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option>Service quality</option>
+            <option>Staff conduct</option>
+            <option>Billing or payment</option>
+            <option>Product or facility issue</option>
+            <option>Policy concern</option>
+            <option>Other</option>
+          </select>
+          <div class="error-msg">Please select a category.</div>
+        </div>
+        <div class="field" data-field="urgency">
+          <label for="urgency">Urgency</label>
+          <select id="urgency" name="urgency" required>
+            <option value="">Select urgency</option>
+            <option>Low</option>
+            <option>Standard</option>
+            <option>High</option>
+          </select>
+          <div class="error-msg">Please select an urgency level.</div>
+        </div>
+      </div>
+      <div class="field" data-field="subject">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" maxlength="100" required>
+        <div class="error-msg">Please enter a subject.</div>
+      </div>
+      <div class="field" data-field="details">
+        <label for="details">Description</label>
+        <textarea id="details" name="details" maxlength="1500" required placeholder="Describe what happened, including dates, locations, and any relevant names."></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 1500</div>
+        <div class="error-msg">Please describe your complaint (at least 20 characters).</div>
+      </div>
+    </fieldset>
+
+    <label class="decl">
+      <input type="checkbox" id="declare" required>
+      <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
+    </label>
+
+    <button type="submit">Submit complaint</button>
+  </form>
+
+  <div class="confirmation" id="confirmation">
+    <h2>Complaint received</h2>
+    <p>Your complaint has been logged. Please retain this reference number for any follow-up correspondence.</p>
+    <div class="ref-box" id="refNumber">CB-000000</div>
+    <p>A confirmation has been noted against the email address provided. You can expect an initial response within 3–5 business days.</p>
+    <button type="button" id="newComplaint">Submit another complaint</button>
+  </div>
+
+  <section class="admin" id="adminSection" style="display:none;">
+    <div class="admin-head">
+      <h2 class="admin-title">Complaint register</h2>
+      <span class="admin-count" id="adminCount"></span>
+    </div>
+    <div class="admin-empty" id="adminEmpty" style="display:none;">No complaints have been submitted yet.</div>
+    <div id="adminList"></div>
+  </section>
+</main>
+
+<footer>Submissions are saved to this page's database and reviewed by administrators. Visible only to people this page has been shared with.</footer>
+
+<script>
+(function () {
+  const form = document.getElementById('complaintForm');
+  const details = document.getElementById('details');
+  const charCount = document.getElementById('charCount');
+  const confirmation = document.getElementById('confirmation');
+  const refNumber = document.getElementById('refNumber');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  const adminSection = document.getElementById('adminSection');
+  const adminList = document.getElementById('adminList');
+  const adminEmpty = document.getElementById('adminEmpty');
+  const adminCount = document.getElementById('adminCount');
+
+  let db = null;
+
+  details.addEventListener('input', () => {
+    charCount.textContent = details.value.length;
+  });
+
+  function setInvalid(field, isInvalid) {
+    const wrap = form.querySelector(`[data-field="${field}"]`);
+    if (wrap) wrap.classList.toggle('invalid', isInvalid);
+  }
+
+  function validate() {
+    let valid = true;
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const category = document.getElementById('category').value;
+    const urgency = document.getElementById('urgency').value;
+    const subject = document.getElementById('subject').value.trim();
+    const detailsVal = details.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    setInvalid('fullName', !fullName); if (!fullName) valid = false;
+    setInvalid('email', !emailOk); if (!emailOk) valid = false;
+    setInvalid('category', !category); if (!category) valid = false;
+    setInvalid('urgency', !urgency); if (!urgency) valid = false;
+    setInvalid('subject', !subject); if (!subject) valid = false;
+    setInvalid('details', detailsVal.length < 20); if (detailsVal.length < 20) valid = false;
+
+    return valid;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const ref = 'CB-' + Math.floor(100000 + Math.random() * 900000);
+    const record = {
+      ref,
+      fullName: document.getElementById('fullName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      category: document.getElementById('category').value,
+      urgency: document.getElementById('urgency').value,
+      subject: document.getElementById('subject').value.trim(),
+      details: details.value.trim(),
+      status: 'New',
+      submittedAt: new Date().toISOString()
+    };
+
+    let saved = true;
+    try {
+      if (db) {
+        await db.collection('complaints').doc(ref).set(record);
+      } else {
+        saved = false;
+      }
+    } catch (err) {
+      saved = false;
+      console.error('Could not save complaint:', err);
+    }
+
+    refNumber.textContent = ref;
+    confirmation.querySelector('p').textContent = saved
+      ? 'Your complaint has been logged and saved. Please retain this reference number for any follow-up correspondence.'
+      : 'Your complaint could not be saved to the register right now. Please note your reference number and contact us directly.';
+    form.style.display = 'none';
+    confirmation.style.display = 'block';
+    confirmation.scrollIntoView({ behavior: 'smooth' });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit complaint';
+  });
+
+  document.getElementById('newComplaint').addEventListener('click', () => {
+    form.reset();
+    charCount.textContent = '0';
+    form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    confirmation.style.display = 'none';
+    form.style.display = 'block';
+    form.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function renderAdmin(snap) {
+    if (snap.empty) {
+      adminEmpty.style.display = 'block';
+      adminList.innerHTML = '';
+      adminCount.textContent = '';
+      return;
+    }
+    adminEmpty.style.display = 'none';
+    adminCount.textContent = snap.size + (snap.size === 1 ? ' complaint' : ' complaints');
+    adminList.innerHTML = '';
+    snap.docs.forEach((doc) => {
+      const d = doc.data();
+      const item = document.createElement('div');
+      item.className = 'admin-item';
+      item.dataset.status = d.status || 'New';
+
+      const row = document.createElement('div');
+      row.className = 'admin-row';
+
+      const left = document.createElement('div');
+      const refEl = document.createElement('div');
+      refEl.className = 'admin-ref';
+      refEl.textContent = d.ref || doc.id;
+      const metaEl = document.createElement('div');
+      metaEl.className = 'admin-meta';
+      const when = d.submittedAt ? new Date(d.submittedAt).toLocaleString() : '';
+      metaEl.textContent = [d.fullName, d.email, d.phone, when].filter(Boolean).join(' · ');
+      left.appendChild(refEl);
+      left.appendChild(metaEl);
+
+      const statusWrap = document.createElement('div');
+      statusWrap.className = 'admin-status';
+      const select = document.createElement('select');
+      ['New', 'In review', 'Resolved'].forEach((opt) => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        if ((d.status || 'New') === opt) o.selected = true;
+        select.appendChild(o);
+      });
+      select.addEventListener('change', async () => {
+        select.disabled = true;
+        try {
+          await db.collection('complaints').doc(doc.id).update({ status: select.value });
+        } catch (err) {
+          console.error('Could not update status:', err);
+        }
+        select.disabled = false;
+      });
+      statusWrap.appendChild(select);
+
+      row.appendChild(left);
+      row.appendChild(statusWrap);
+
+      const catEl = document.createElement('div');
+      catEl.className = 'admin-meta';
+      catEl.textContent = [d.category, d.urgency ? d.urgency + ' urgency' : ''].filter(Boolean).join(' · ');
+
+      const subjEl = document.createElement('div');
+      subjEl.className = 'admin-subject';
+      subjEl.textContent = d.subject || '';
+
+      const detEl = document.createElement('div');
+      detEl.className = 'admin-details';
+      detEl.textContent = d.details || '';
+
+      item.appendChild(row);
+      item.appendChild(catEl);
+      item.appendChild(subjEl);
+      item.appendChild(detEl);
+      adminList.appendChild(item);
+    });
+  }
+
+  (async () => {
+    try {
+      db = await claude.use('db');
+    } catch (err) {
+      db = null;
+    }
+    let user = null;
+    try {
+      user = await claude.use('user');
+    } catch (err) {
+      user = null;
+    }
+    const canReview = user ? await user.canEdit() : false;
+    if (canReview && db) {
+      adminSection.style.display = 'block';
+      const loadTimer = setTimeout(() => {
+        adminEmpty.textContent = 'Still loading — this may be out of date.';
+        adminEmpty.style.display = 'block';
+      }, 10000);
+      db.collection('complaints').orderBy('submittedAt', 'desc').limit(200).onSnapshot(
+        (snap) => { clearTimeout(loadTimer); renderAdmin(snap); },
+        (err) => {
+          clearTimeout(loadTimer);
+          adminEmpty.textContent = 'Could not load the complaint register.';
+          adminEmpty.style.display = 'block';
+          console.error('Admin subscription error:', err);
+        }
+      );
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
